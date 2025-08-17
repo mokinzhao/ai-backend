@@ -1,0 +1,28 @@
+version: '3.8'
+
+services:
+  mgchat-backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: mgchat-backend
+    ports:
+      - "4000:4000"
+    environment:
+      - NODE_ENV=production
+      - PORT=4000
+    env_file:
+      - .prod.env
+    restart: unless-stopped
+    volumes:
+      - ./logs:/app/logs
+    networks:
+      - mgchat-network
+
+networks:
+  mgchat-network:
+    driver: bridge
+
+volumes:
+  mgchat-logs:
+    driver: local
